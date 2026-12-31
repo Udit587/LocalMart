@@ -1,40 +1,42 @@
-const mongoose=require('mongoose');
-const {Schema}=mongoose;
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
 
-const transactionSchema=new Schema({
-    description:{
-        type:String,
-        required:true,
+const transactionSchema = new Schema(
+  {
+    description: {
+      type: String,
+      required: true,
     },
-    item:{
-        type:Schema.Types.ObjectId,
-        ref:'item'
+    item: {
+      type: Schema.Types.ObjectId,
+      ref: "item",
     },
-    user:{
-        type:Schema.Types.ObjectId,
-        ref:'user',
-        required:true,
+    user: {
+      type: Schema.Types.ObjectId,
+      ref: "user",
+      required: true,
     },
-    store:{
-        type:Schema.Types.ObjectId,
-        ref:'store',
+    store: {
+      type: Schema.Types.ObjectId,
+      ref: "store",
     },
-    quantity:{
-        type:Number,
-        default:0,
+    quantity: {
+      type: Number,
+      default: 0,
     },
-    status:{
-        type:String,
-        enum:['success','failed'],
+    status: {
+      type: String,
+      enum: ["success", "failed"],
     },
-    action:{
-        type:String,
-        enum:['add to cart','buy now'],
-    }
-},{
-    timestamps:true
-})
+    action: {
+      type: String,
+      enum: ["add to cart", "buy now"],
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
 
-
-const Transaction=mongoose.model("transaction",transactionSchema);
-module.exports=Transaction;
+const Transaction = mongoose.model("transaction", transactionSchema);
+module.exports = Transaction;

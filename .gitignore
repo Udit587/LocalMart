@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.bak
+backup/
+model/
+*.onnx
+*.xlsx
+*.pem
+*.key
+.vscode/
